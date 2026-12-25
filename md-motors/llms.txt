@@ -1,0 +1,16 @@
+# M.D. Motors
+
+> Used car showroom near Vishal Mega Mart, Nalbari, Assam. Sale and purchase, exchange, insurance and re-finance.
+
+## Pages
+- [Used cars in Nalbari](https://domeweb.shop/md-motors/index.html)
+- [Cars at the showroom](https://domeweb.shop/md-motors/cars.html)
+- [About us](https://domeweb.shop/md-motors/about.html)
+- [Photo gallery](https://domeweb.shop/md-motors/gallery.html)
+- [Google reviews](https://domeweb.shop/md-motors/reviews.html)
+- [Send an enquiry](https://domeweb.shop/md-motors/enquiry.html)
+- [Privacy policy](https://domeweb.shop/md-motors/legal/privacy.html)
+- [Terms and conditions](https://domeweb.shop/md-motors/legal/terms.html)
+- [Refund policy](https://domeweb.shop/md-motors/legal/refund.html)
+- [Cookie policy](https://domeweb.shop/md-motors/legal/cookies.html)
+- [Data deletion request](https://domeweb.shop/md-motors/legal/data-deletion.html)
