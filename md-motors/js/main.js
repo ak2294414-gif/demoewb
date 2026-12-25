@@ -7,38 +7,30 @@ addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
 const dl=$('dialog');if(dl){const di=dl.querySelector('img');all('.ph img').forEach(i=>i.parentElement.onclick=()=>{di.src=i.src;di.alt=i.alt;dl.showModal()})}
 const pp=$('.pop');if(pp){addEventListener('scroll',()=>{if(pp.isConnected)pp.hidden=scrollY<600},{passive:true});pp.querySelector('button').onclick=()=>pp.remove()}
 
-// Auto-rotating carousel for reviews and gallery
-const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-all('.track,.gal').forEach(row=>{
+// Auto-rotating carousel: starts by itself, rests while a mouse or finger is on the centre card
+all('.track,.gal:not(.full)').forEach(row=>{
   const cards=[...row.children],n=cards.length,half=Math.floor(n/2);
   if(n<3)return;
   row.classList.add('cf');
-  const bar=document.createElement('div');bar.className='slide-ctl';
-  const make=(cls,text,label,to)=>{const x=document.createElement('button');x.type='button';x.className=cls;x.textContent=text;x.setAttribute('aria-label',label);to.append(x);return x};
-  const prev=make('arw','‹','Previous',bar),play=make('arw','','',bar),next=make('arw','›','Next',bar);
-  const dots=document.createElement('div');dots.className='dots';
-  const dot=cards.map((c,k)=>make('dot','','Show item '+(k+1),dots));
-  row.after(bar,dots);
-  let at=0,paused=calm,hover=false,timer;
+  // Hidden until reached with the Tab key, so keyboard users can still stop the movement
+  const stop=document.createElement('button');stop.type='button';stop.className='btn kb';stop.textContent='Pause rotation';
+  row.before(stop);
+  let at=0,paused=false,hold=false;
+  stop.onclick=()=>{paused=!paused;stop.textContent=paused?'Start rotation':'Pause rotation'};
   const show=i=>{
     at=(i+n)%n;
     cards.forEach((c,k)=>{
-      const o=(k-at+n+half)%n-half,far=Math.abs(o),btn=c.matches('button')?c:null;
-      c.dataset.pos=far>1?'far':o;
-      c.setAttribute('aria-hidden',far?'true':'false');
-      if(btn)btn.tabIndex=far?-1:0;
+      const o=(k-at+n+half)%n-half,far=Math.abs(o)>1;
+      c.dataset.pos=far?'far':o;
+      c.setAttribute('aria-hidden',o?'true':'false');
+      if(c.matches('button'))c.tabIndex=o?-1:0;
     });
-    dot.forEach((d,k)=>d.setAttribute('aria-current',k===at));
   };
-  const restart=()=>{clearInterval(timer);timer=setInterval(()=>{
-    if(!paused&&!hover&&!document.hidden&&!row.querySelector(':focus-visible')&&!document.querySelector('dialog[open]'))show(at+1)},3000)};
-  const go=i=>{show(i);restart()};
-  const label=()=>{play.textContent=paused?'▶':'❚❚';play.setAttribute('aria-label',paused?'Start auto rotation':'Pause auto rotation')};
-  prev.onclick=()=>go(at-1);next.onclick=()=>go(at+1);
-  play.onclick=()=>{paused=!paused;label()};
-  dot.forEach((d,k)=>d.onclick=()=>go(k));
-  // A click on a side card brings it to the centre
-  row.addEventListener('click',e=>{const k=cards.findIndex(c=>c.contains(e.target));if(k>-1&&k!==at){e.stopPropagation();e.preventDefault();go(k)}},true);
-  cards.forEach((c,k)=>{c.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&k===at)hover=true});c.addEventListener('pointerleave',()=>hover=false)});
-  label();show(0);restart();
+  setInterval(()=>{if(!paused&&!hold&&!document.hidden&&!row.querySelector(':focus-visible')&&!document.querySelector('dialog[open]'))show(at+1)},2500);
+  row.addEventListener('click',e=>{const k=cards.findIndex(c=>c.contains(e.target));if(k>-1&&k!==at){e.stopPropagation();e.preventDefault();show(k)}},true);
+  cards.forEach((c,k)=>{
+    c.addEventListener('pointerenter',()=>{if(k===at)hold=true});
+    ['pointerleave','pointerup','pointercancel'].forEach(t=>c.addEventListener(t,()=>hold=false));
+  });
+  show(0);
 });

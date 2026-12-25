@@ -27,10 +27,7 @@ form{display:grid;gap:12px;max-width:520px}input,select,textarea{display:block;w
 .cf>[data-pos="-1"]{z-index:2;transform:translateX(-68%) scale(.8) rotateY(28deg);opacity:.65}
 .cf>[data-pos="1"]{z-index:2;transform:translateX(68%) scale(.8) rotateY(-28deg);opacity:.65}
 .cf>[data-pos="far"]{z-index:1;transform:scale(.6);opacity:0;visibility:hidden}
-.slide-ctl{display:flex;justify-content:center;gap:14px;margin:8px 0}.slide-ctl .arw{color:var(--i)}
-.dots{display:flex;justify-content:center;flex-wrap:wrap}.dot{width:26px;height:26px;border:0;background:radial-gradient(circle,#8a958d 5px,transparent 6px);cursor:pointer;padding:0}.dot[aria-current="true"]{background:radial-gradient(circle,var(--d) 7px,transparent 8px)}
 @media(max-width:600px){.gal.cf img{height:300px}}
-@media(prefers-reduced-motion:reduce){.cf>*{transition:none}}
 
 /* Glass cards */
 .info,.soft{background:radial-gradient(circle at 8% 15%,#9fcdae99,transparent 38%),radial-gradient(circle at 92% 80%,#9fcdae80,transparent 40%),radial-gradient(circle at 55% 45%,#cfe8da,transparent 45%),#eef6f0}
@@ -44,4 +41,11 @@ form{display:grid;gap:12px;max-width:520px}input,select,textarea{display:block;w
 .gal.cf>*{border-radius:14px;box-shadow:0 16px 30px -10px #14281d66}
 .track.cf,.gal.cf{padding:28px 0 40px}
 @media(max-width:600px){.info ul{gap:12px}}
-@media(prefers-reduced-motion:reduce){.info li,.card,.car,.cf>*{transition:none}}
+@media(prefers-reduced-motion:reduce){.info li,.card,.car{transition:none}}
+.kb{position:absolute;left:-9999px}.kb:focus-visible{position:static;display:block;margin:0 auto}
+.gal.full .ph{animation:rise .9s ease both}.gal.full .ph:nth-child(2){animation-delay:.25s}.gal.full .ph:nth-child(3){animation-delay:.5s}.gal.full .ph:nth-child(4){animation-delay:.75s}.gal.full .ph:nth-child(5){animation-delay:1s}.gal.full .ph:nth-child(6){animation-delay:1.25s}.gal.full .ph:nth-child(7){animation-delay:1.5s}
+.gal.full .ph img{box-shadow:0 14px 28px -10px #14281d66;transition:scale .25s}.gal.full .ph:hover img{scale:1.04}
+@keyframes rise{from{opacity:0;translate:0 24px}}
+@media(max-width:600px){.gal.full{grid-template-columns:1fr}.gal.full .ph img{height:260px}}
+@media(prefers-reduced-motion:reduce){.gal.full .ph{animation:none}}
+.gal.full .ph img{object-position:50% 12%}
