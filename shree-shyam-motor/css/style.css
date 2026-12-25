@@ -74,3 +74,4 @@ body{font-size:15px}h1{font-size:clamp(1.5rem,2.6vw,2.2rem)}h2{font-size:clamp(1
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding:14px;gap:14px}.hero img{order:-1}}
 @media(max-width:600px){body{font-size:14px}h1{font-size:1.3rem}h2{font-size:1.18rem}.gal.full .ph img{height:auto}}
 @media(min-width:601px){.car img{height:auto;aspect-ratio:4/3}}
+.track.cf,.gal.cf{overflow:hidden;overflow:clip;scroll-snap-type:none;touch-action:pan-y}.cf>*{scroll-snap-align:none;-webkit-tap-highlight-color:transparent}

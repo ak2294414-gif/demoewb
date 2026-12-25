@@ -32,5 +32,6 @@ all('.track,.gal:not(.full)').forEach(row=>{
     c.addEventListener('pointerenter',()=>{if(k===at)hold=true});
     ['pointerleave','pointerup','pointercancel'].forEach(t=>c.addEventListener(t,()=>hold=false));
   });
+  row.addEventListener('scroll',()=>{if(row.scrollLeft)row.scrollLeft=0});
   show(0);
 });
