@@ -1,0 +1,15 @@
+{
+  "name": "Shree Shyam Motor",
+  "short_name": "Shree Shyam Motor",
+  "start_url": "index.html",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#9fcdae",
+  "icons": [
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
