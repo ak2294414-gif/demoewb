@@ -26,7 +26,7 @@ all('.track,.gal:not(.full)').forEach(row=>{
       if(c.matches('button'))c.tabIndex=o?-1:0;
     });
   };
-  setInterval(()=>{if(!paused&&!hold&&!document.hidden&&!row.querySelector(':focus-visible')&&!document.querySelector('dialog[open]'))show(at+1)},2500);
+  setInterval(()=>{if(!paused&&!document.hidden&&!document.querySelector('dialog[open]'))show(at+1)},2500);
   row.addEventListener('click',e=>{const k=cards.findIndex(c=>c.contains(e.target));if(k>-1&&k!==at){e.stopPropagation();e.preventDefault();show(k)}},true);
   cards.forEach((c,k)=>{
     c.addEventListener('pointerenter',()=>{if(k===at)hold=true});
