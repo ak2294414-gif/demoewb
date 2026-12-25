@@ -7,29 +7,38 @@ addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
 const dl=$('dialog');if(dl){const di=dl.querySelector('img');all('.ph img').forEach(i=>i.parentElement.onclick=()=>{di.src=i.src;di.alt=i.alt;dl.showModal()})}
 const pp=$('.pop');if(pp){addEventListener('scroll',()=>{if(pp.isConnected)pp.hidden=scrollY<600},{passive:true});pp.querySelector('button').onclick=()=>pp.remove()}
 
-// Auto-sliding cards for reviews and gallery
+// Auto-rotating carousel for reviews and gallery
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 all('.track,.gal').forEach(row=>{
+  const cards=[...row.children],n=cards.length,half=Math.floor(n/2);
+  if(n<3)return;
+  row.classList.add('cf');
   const bar=document.createElement('div');bar.className='slide-ctl';
-  const make=(text,label)=>{const x=document.createElement('button');x.type='button';x.className='arw';x.textContent=text;x.setAttribute('aria-label',label);bar.append(x);return x};
-  const prev=make('‹','Previous'),play=make('',''),next=make('›','Next');
-  row.after(bar);
-  let paused=calm,hover=false,busy=false,timer;
-  const step=()=>row.children[0].getBoundingClientRect().width+parseFloat(getComputedStyle(row).columnGap);
-  const move=dir=>{
-    if(busy||row.children.length<2)return;busy=true;row.scrollLeft=0;
-    const d=step(),ms=calm?0:600;
-    if(dir<0)row.prepend(row.lastElementChild);
-    const from=dir<0?-d:0,to=dir<0?0:-d;
-    Promise.all([...row.children].map(c=>c.animate([{transform:`translateX(${from}px)`},{transform:`translateX(${to}px)`}],{duration:ms,easing:'ease-in-out'}).finished)).then(()=>{
-      if(dir>0)row.append(row.firstElementChild);busy=false});
+  const make=(cls,text,label,to)=>{const x=document.createElement('button');x.type='button';x.className=cls;x.textContent=text;x.setAttribute('aria-label',label);to.append(x);return x};
+  const prev=make('arw','‹','Previous',bar),play=make('arw','','',bar),next=make('arw','›','Next',bar);
+  const dots=document.createElement('div');dots.className='dots';
+  const dot=cards.map((c,k)=>make('dot','','Show item '+(k+1),dots));
+  row.after(bar,dots);
+  let at=0,paused=calm,hover=false,timer;
+  const show=i=>{
+    at=(i+n)%n;
+    cards.forEach((c,k)=>{
+      const o=(k-at+n+half)%n-half,far=Math.abs(o),btn=c.matches('button')?c:null;
+      c.dataset.pos=far>1?'far':o;
+      c.setAttribute('aria-hidden',far?'true':'false');
+      if(btn)btn.tabIndex=far?-1:0;
+    });
+    dot.forEach((d,k)=>d.setAttribute('aria-current',k===at));
   };
   const restart=()=>{clearInterval(timer);timer=setInterval(()=>{
-    if(!paused&&!hover&&!document.hidden&&!row.querySelector(':focus-visible')&&!document.querySelector('dialog[open]'))move(1)},3500)};
-  const label=()=>{play.textContent=paused?'▶':'❚❚';play.setAttribute('aria-label',paused?'Start auto sliding':'Pause auto sliding')};
-  prev.onclick=()=>{move(-1);restart()};next.onclick=()=>{move(1);restart()};
+    if(!paused&&!hover&&!document.hidden&&!row.querySelector(':focus-visible')&&!document.querySelector('dialog[open]'))show(at+1)},3000)};
+  const go=i=>{show(i);restart()};
+  const label=()=>{play.textContent=paused?'▶':'❚❚';play.setAttribute('aria-label',paused?'Start auto rotation':'Pause auto rotation')};
+  prev.onclick=()=>go(at-1);next.onclick=()=>go(at+1);
   play.onclick=()=>{paused=!paused;label()};
-  row.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover=true});
-  row.addEventListener('pointerleave',()=>hover=false);
-  label();restart();
+  dot.forEach((d,k)=>d.onclick=()=>go(k));
+  // A click on a side card brings it to the centre
+  row.addEventListener('click',e=>{const k=cards.findIndex(c=>c.contains(e.target));if(k>-1&&k!==at){e.stopPropagation();e.preventDefault();go(k)}},true);
+  cards.forEach((c,k)=>{c.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&k===at)hover=true});c.addEventListener('pointerleave',()=>hover=false)});
+  label();show(0);restart();
 });
