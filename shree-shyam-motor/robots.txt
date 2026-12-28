@@ -1,5 +1,0 @@
-# Preview: blocks all crawlers. Before launch change to "Allow: /"
-User-agent: *
-Disallow: /
-
-Sitemap: https://domeweb.shop/shree-shyam-motor/sitemap.xml
