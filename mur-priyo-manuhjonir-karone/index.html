@@ -45,9 +45,24 @@ button.back{display:block;margin:0 0 14px;padding:7px 14px;font-size:.85rem;colo
 #fire .card{background:transparent;border:0;box-shadow:none;color:#fff}#fire .card::after{display:none}
 #fw{position:fixed;inset:0;width:100%;height:100%;background:#0d0a2a;z-index:0;display:none}
 .page{position:relative;z-index:1}
+#fire{width:min(640px,100%)}
+#fire .card{padding:18px 8px 30px;min-height:80vh;display:flex;flex-direction:column;align-items:center;overflow:visible}
+#fire .back{align-self:flex-start;background:rgba(255,255,255,.14);color:#fff;box-shadow:none}
+#cd{position:fixed;left:0;right:0;top:36%;font:700 min(42vw,230px)/1 Georgia,serif;color:#fff;text-shadow:0 0 30px #ffd36b,0 0 80px #ff8a2b;pointer-events:none}
+#cd.tick{animation:tick 1s ease-out both}
+@keyframes tick{0%{opacity:0;transform:scale(1.9)}18%{opacity:1;transform:scale(1)}75%{opacity:1}100%{opacity:0;transform:scale(.7)}}
+#hny{margin-top:7vh;opacity:0;transform:scale(.6);transition:opacity 1.2s,transform 1.4s cubic-bezier(.2,1.3,.3,1);visibility:hidden}
+#fire.go #hny{opacity:1;transform:none;visibility:visible}
+#hny h1{font-size:clamp(2.6rem,12vw,4.6rem);line-height:1.12;background:linear-gradient(100deg,#c8902e,#fff3c4 25%,#f2b84b 45%,#fffbe8 60%,#c8902e 85%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 3px #000) drop-shadow(0 0 12px #000);animation:shine 4s linear infinite}
+#hny h1 span{display:block;font-size:1.45em;letter-spacing:.04em}
+@keyframes shine{to{background-position:-250% 0}}
+#hny p{color:#fff;text-shadow:0 2px 8px #000}
+body.night .fly{display:none}
+#sky{position:fixed;inset:0;overflow:hidden;pointer-events:none}#sky .fly{position:absolute}
 </style>
 </head>
 <body>
+<div id="sky" aria-hidden="true"></div>
 <main>
 <section class="page on" id="home"><div class="card"><div class="heart">&#9829;</div><h1>Happy New Year<br>Kuchuu Puchuu</h1><p>Dipti, মোৰ দেহা, মোৰ Dipti।<br>তোমাৰ কাৰণে বহুত মৰমেৰে এটা সৰু বস্তু বনাইছোঁ। এবাৰ চাবা দেই।</p><button data-go="sorry">চোৱা না</button></div></section>
 <section class="page" id="sorry"><div class="card"><button class="back">&#8592; উভতি যাওক</button><h2>এটা কথা ক'ব লাগিছিল</h2><p class="type" data-text="ঐ পাগলী, মই ভুল কৰিলোঁ। দোষটো মোৰেই। মোৰ কাৰণে তুমি বহুত দুখ পালা, সঁচাকৈ মোৰ বেয়া লাগিছে। মই একো বাহানা নিদিওঁ। মাথোঁ জানিবা, মই তোমাক সঁচাকৈ বহুত ভাল পাওঁ।"></p><button data-go="us">আমাৰ স্মৃতি</button></div></section>
@@ -62,14 +77,15 @@ button.back{display:block;margin:0 0 14px;padding:7px 14px;font-size:.85rem;colo
 <section class="page" id="no"><div class="card"><button class="back">&#8592; উভতি যাওক</button><h2>ঠিক আছে, Kuchuu Puchuu</h2><p>তুমি যিমান সময় লাগে লোৱা, মই ৰ'ম। কোনো জোৰ নাই। তুমি ভালে থাকা, হাঁহি থাকা। Happy New Year।</p><button data-go="wish1">Happy New Year &#127881;</button></div></section>
 <section class="page" id="wish1"><div class="card"><button class="back">&#8592; উভতি যাওক</button><div class="heart">&#9829;</div><h2>Happy New Year, Cutie!</h2><p>আৰু এটা সৰু Message আছে তোমাৰ বাবে। কোনো প্ৰশ্ন নাই, কোনো জোৰ নাই, মাথোঁ মনৰ পৰা অলপ শুভকামনা।</p><button data-go="wish2">Next</button></div></section>
 <section class="page" id="wish2"><div class="card"><button class="back">&#8592; উভতি যাওক</button><h2>নতুন বছৰ আহি গ'ল</h2>
-<p>মোৰ কুচু, মোৰ দেহা,<br>তোমাক নতুন বছৰৰ অশেষ শুভেচ্ছা। Happiest New Year!</p>
-<p>এই বছৰটোৱে তোমাৰ জীৱনলৈ বহুত হাঁহি, শান্তি আৰু ভাল খবৰ লৈ আহক। যিবোৰ কথাই তোমাক দুখ দিছিল, সেইবোৰ পুৰণি বছৰতে থাকি যাওক।</p>
-<p>তোমাৰ পঢ়া-শুনা খুব ভাল হওক। যি পৰীক্ষাই দিয়া, ভাল ফল পোৱা। যি সপোন দেখিছা, এটা এটাকৈ পূৰ হওক। নিজৰ ওপৰত বিশ্বাস ৰাখিবা, তুমি বহুত দূৰ যাব পাৰিবা।</p>
-<p>সময়মতে খাবা, ভালকৈ শুবা, নিজৰ যত্ন ল'বা। তোমাৰ ঘৰৰ সকলোৱে কুশলে থাকক।</p>
-<p>মই ভগৱানৰ ওচৰত প্ৰাৰ্থনা কৰোঁ, তোমাৰ প্ৰতিটো দিন ভাল যাওক, বিপদ-আপদ তোমাৰ পৰা দূৰত থাকক, আৰু তোমাৰ মুখৰ হাঁহিটো কেতিয়াও নোহোৱা নহওক।</p>
-<p>তুমি যি সিদ্ধান্তই লোৱা, তোমাৰ ভাল হোৱাটোৱেই মই বিচাৰোঁ। ভালে থাকিবা, Cutie।</p>
+<p>মোৰ কুচু, মোৰ দেহা,<br>তোমাক নতুন বছৰৰ অনেক অনেক মৰম আৰু শুভেচ্ছা। Happy New Year!</p>
+<p>এই নতুন বছৰটো তোমাৰ জীৱনত বহুত হাঁহিৰে ভৰপূৰ হওক। তুমি যি বিচৰা সেই চব পোৱা, আৰু সকলো কামতে সফল হোৱা।</p>
+<p>পুৰণি বছৰৰ দুখবোৰ পুৰণি বছৰতে থাকি যাওক। এই নতুন বছৰত তোমাৰ মনটো সদায় ভালে থাকক।</p>
+<p>নতুন বছৰৰ লগতে আমাৰ আগত এটা নতুন পৰীক্ষাও আহি আছে, আমাৰ জীৱনৰ চবতকৈ মূল্যৱান পৰীক্ষা, HS। তাৰ বাবে ভালকৈ পঢ়িবা।</p>
+<p>পঢ়া-শুনাৰ লগতে খোৱা-লোৱাটোও ভালকৈ কৰিবা। মা-দেউতা আৰু ভাইটি, চবৰে লগত মিলি থাকিবা।</p>
+<p>আৰু নিজক কেতিয়াও অকলশৰীয়া বুলি নাভাবিবা। ঘৰত যি হ'লেও, বা কাৰোবাৰ লগত যেনেকৈ থাকিলেও, মই সদায় তোমাৰ লগত থাকিম।</p>
+<p>তোমাৰ চবতকৈ প্ৰিয়,<br>তোমাৰ মৰমৰ গলু ❤️</p>
 <button data-go="fire">আকাশলৈ চোৱা &#127878;</button></div></section>
-<section class="page" id="fire"><div class="card"><button class="back">&#8592; উভতি যাওক</button><h1>Happy New Year<br>2027</h1><p style="color:#fff">তোমাৰ বছৰটো পোহৰেৰে ভৰি পৰক, Cutie।</p></div></section>
+<section class="page" id="fire"><div class="card"><button class="back">&#8592; উভতি যাওক</button><div id="cd" aria-live="assertive"></div><div id="hny"><h1>Happy<br>New Year<span>2027</span></h1><p>তোমাৰ বছৰটো পোহৰেৰে ভৰি পৰক, Cutie।</p><button id="again">আকৌ চাওক</button></div></div></section>
 </main>
 <script>
 const trail=[];
@@ -102,28 +118,104 @@ document.querySelectorAll('.cal').forEach(c=>{
   for(let d=1;d<=new Date(y,m+1,0).getDate();d++)h+=`<i${d===1?' class="m"':''}>${as(d)}</i>`;
   c.innerHTML=h;
 });
-for(let i=0;i<12;i++){const h=document.createElement('span');h.className='fly';h.textContent='\u2665';h.style.cssText=`left:${i*8+3}%;font-size:${14+i%4*6}px;animation-delay:-${i*1.7%9}s`;document.body.append(h)}
+for(let i=0;i<12;i++){const h=document.createElement('span');h.className='fly';h.textContent='\u2665';h.style.cssText=`left:${i*8+3}%;font-size:${14+i%4*6}px;animation-delay:-${i*1.7%9}s`;document.getElementById('sky').append(h)}
 document.querySelectorAll('#album figure').forEach((f,i)=>f.style.setProperty('--i',Math.min(i,8)));
 document.getElementById('open').onclick=e=>{document.getElementById('album').hidden=false;e.target.hidden=true};
 const pleas=["Please… মোক মাফ কৰি দিয়া না।","Please Please, এবাৰলৈ মাফ কৰা না, Cutie।","হাতযোৰ কৰি কৈছোঁ, Please।","মই সঁচাকৈ Sorry। Please, অলপ ভাবি চোৱা।","শেষবাৰ সুধিছোঁ, Please… মাফ কৰিবা নে?"];
 let k=0;
 document.getElementById('nope').onclick=()=>{if(k<pleas.length)document.getElementById('plea').textContent=pleas[k++];else show('no')};
-document.querySelector('[data-go="yes"]').addEventListener('click',()=>{for(let i=0;i<60;i++){const h=document.createElement('span');h.className='fly';h.textContent=['\u2665','\u2728','\u{1F389}'][i%3];h.style.cssText=`left:${Math.random()*96}%;font-size:${16+Math.random()*24}px;opacity:1;animation:up ${3+Math.random()*3}s ${Math.random()}s linear forwards`;document.body.append(h);setTimeout(()=>h.remove(),7500)}});
+document.querySelector('[data-go="yes"]').addEventListener('click',()=>{for(let i=0;i<60;i++){const h=document.createElement('span');h.className='fly';h.textContent=['\u2665','\u2728','\u{1F389}'][i%3];h.style.cssText=`left:${Math.random()*96}%;font-size:${16+Math.random()*24}px;opacity:1;animation:up ${3+Math.random()*3}s ${Math.random()}s linear forwards`;document.getElementById('sky').append(h);setTimeout(()=>h.remove(),7500)}});
 document.getElementById('bopen').onclick=e=>{document.getElementById('balbum').hidden=false;e.target.hidden=true};
 
 const cv=document.createElement('canvas');cv.id='fw';document.body.prepend(cv);
-const cx=cv.getContext('2d'),fire=document.getElementById('fire');
-let bits=[],raf,f=0;
-function burst(){const x=Math.random()*cv.width,y=cv.height*(.08+Math.random()*.55),h=Math.random()*360;
-  for(let i=0;i<90;i++){const a=Math.random()*6.283,v=Math.random()*5+1;bits.push({x,y,u:Math.cos(a)*v,w:Math.sin(a)*v,l:1,h})}}
-function loop(){
-  cx.fillStyle='rgba(13,10,42,.22)';cx.fillRect(0,0,cv.width,cv.height);
-  if(f++%35===0)burst();
-  bits=bits.filter(b=>(b.l-=.012)>0);
-  for(const b of bits){b.x+=b.u;b.y+=b.w;b.u*=.97;b.w=b.w*.97+.05;cx.fillStyle=`hsla(${b.h},100%,68%,${b.l})`;cx.beginPath();cx.arc(b.x,b.y,2.2,0,7);cx.fill()}
-  raf=requestAnimationFrame(loop)}
-new MutationObserver(()=>{cancelAnimationFrame(raf);const on=fire.classList.contains('on');cv.style.display=on?'block':'none';
-  if(on){cv.width=innerWidth;cv.height=innerHeight;bits=[];f=0;loop()}}).observe(fire,{attributes:true,attributeFilter:['class']});
+const cx=cv.getContext('2d'),fire=document.getElementById('fire'),cd=document.getElementById('cd');
+const R=(a,b)=>a+Math.random()*(b-a),HUES=[42,8,330,265,200,135];
+let W,H,D,hz,raf,last,next,rockets=[],bits=[],smoke=[],flashes=[],stars=[],waits=[],live=false,on2=false,ac,noise,town,lit,clouds,puff,tints;
+function mk(w,h){const c=document.createElement('canvas');c.width=Math.max(1,w|0);c.height=Math.max(1,h|0);return[c,c.getContext('2d')]}
+const G=Array.from({length:4096},Math.random);
+function vn(x,y){const i=x|0,j=y|0;let a=x-i,b=y-j;a*=a*(3-2*a);b*=b*(3-2*b);const v=(p,q)=>G[(p&63)+(q&63)*64];
+  return (v(i,j)*(1-a)+v(i+1,j)*a)*(1-b)+(v(i,j+1)*(1-a)+v(i+1,j+1)*a)*b}
+function fbm(x,y){let s=0,a=.5;for(let k=0;k<5;k++){s+=a*vn(x,y);x*=2.03;y*=2.03;a*=.5}return s}
+function tex(w,h,fn){const[c,x]=mk(w,h),im=x.createImageData(w,h);for(let j=0;j<h;j++)for(let i=0;i<w;i++){const[v,a]=fn(i,j),p=(j*w+i)*4;im.data[p]=im.data[p+1]=v;im.data[p+2]=v*1.12;im.data[p+3]=a}x.putImageData(im,0,0);return c}
+function tint(src,col){const[c,x]=mk(src.width,src.height);x.drawImage(src,0,0);x.globalCompositeOperation='source-in';x.fillStyle=col;x.fillRect(0,0,c.width,c.height);return c}
+clouds=tex(320,200,(i,j)=>{const n=fbm(i/55+fbm(i/30,j/30),j/28);return[35+n*70,Math.max(0,n-.42)*520*(1-j/230)]});
+puff=tex(128,128,(i,j)=>{const d=Math.hypot(i-64,j-64)/64,n=fbm(i/17,j/17);return[90+n*120,Math.max(0,1-d*d-(1-n)*.75)*330]});
+tints=HUES.map(h=>tint(puff,`hsl(${h},95%,62%)`));
+function city(){const[c,x]=mk(W*D,H*D),[e,y]=mk(W*D,H*D);x.scale(D,D);y.scale(D,D);
+  const quad=(g,p,f)=>{g.fillStyle=f;g.beginPath();p.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.fill()};
+  const grad=(y0,y1,a,b)=>{const g=x.createLinearGradient(0,y0,0,y1);g.addColorStop(0,a);g.addColorStop(1,b);return g};
+  for(const[layer,lo,hi]of[[0,.09,.2],[1,.05,.17],[2,.025,.11]]){for(let bx=-10;bx<W;){
+    const w=R(24,58),h=H*R(lo,hi)*(Math.random()<.12?1.45:1),top=hz-h,edge=bx+w/2<W/2?bx+w:bx,
+      k=.09,far=p=>[p[0]+(W/2-p[0])*k,p[1]+(hz-p[1])*k],A=[edge,top],B=[edge,hz];
+    quad(x,[A,far(A),far(B),B],grad(top,hz,['#1b2036','#10131f','#0a0b12'][layer],'#05060a'));
+    quad(x,[[bx,top],[bx+w,top],[bx+w,hz],[bx,hz]],grad(top,hz,['#2a3050','#1a1f32','#12141e'][layer],'#07080e'));
+    const warm=Math.random()<.7;
+    for(let j=top+5;j<hz-4;j+=6){x.fillStyle='rgba(0,0,0,.35)';x.fillRect(bx,j+3.5,w,1);
+      for(let i=bx+3;i<bx+w-4;i+=5){const on=Math.random()<.3;x.fillStyle=on?`rgba(${warm?'255,196,120':'170,205,255'},${R(.25,.95)*(.55+layer*.2)})`:'rgba(110,135,180,.09)';x.fillRect(i,j,2.6,3)}}
+    if(Math.random()<.35){x.fillStyle='#0b0d16';x.fillRect(bx+w*.3,top-5,w*.3,5);x.fillRect(bx+w*.45,top-18,1,13);x.fillStyle='#ff4a3d';x.fillRect(bx+w*.45-.5,top-19,2,2)}
+    y.fillStyle='#fff';y.fillRect(bx,top,w,1.4);y.fillRect(edge-.7,top,1.4,h);y.globalAlpha=.16;y.fillRect(bx,top,w,h*.6);y.globalAlpha=1;
+    bx+=w+R(-4,7)}}
+  for(let i=4;i<W;i+=R(14,30)){const g=x.createRadialGradient(i,hz-5,0,i,hz-5,9);g.addColorStop(0,'rgba(255,214,140,.95)');g.addColorStop(.2,'rgba(255,170,70,.45)');g.addColorStop(1,'transparent');x.fillStyle=g;x.fillRect(i-9,hz-14,18,18);x.fillStyle='#05060a';x.fillRect(i-.5,hz-4,1,4)}
+  town=c;lit=HUES.map(h=>tint(e,`hsl(${h},100%,65%)`))}
+let fx,f,bl,b2,sky,s2;
+function size(){D=Math.min(devicePixelRatio||1,1.6);W=innerWidth;H=innerHeight;hz=H*.77|0;cv.width=W*D;cv.height=H*D;cx.setTransform(D,0,0,D,0,0);
+  [fx,f]=mk(W*D,H*D);f.setTransform(D,0,0,D,0,0);[bl,b2]=mk(W/7,H/7);[sky,s2]=mk(320,200);
+  stars=Array.from({length:90},()=>[R(0,W),R(0,H*.5),R(.3,1.2),R(0,7)]);city()}
+function sound(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+  if(!noise){noise=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}}catch(e){ac=null}}
+function play(fr,vol,dur,delay=0){if(!ac)return;const t=ac.currentTime+delay,n=ac.createBufferSource(),fl=ac.createBiquadFilter(),g=ac.createGain();
+  n.buffer=noise;fl.type='lowpass';fl.frequency.setValueAtTime(fr,t);fl.frequency.exponentialRampToValueAtTime(60,t+dur);
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);n.connect(fl).connect(g).connect(ac.destination);n.start(t,R(0,.4));n.stop(t+dur)}
+function puffAt(x,y,r,a,life,u,w){smoke.push({x,y,r,a,life,u,w,t:0,rot:R(0,6.3),spin:R(-.15,.15)})}
+function launch(x){x=x||R(W*.1,W*.9);const top=R(H*.1,H*.45),g=420;rockets.push({x,y:hz,u:R(-18,18),w:-Math.sqrt(2*g*(hz-top)),g,n:0});play(2500,.05,.35)}
+function explode(x,y){const c=Math.random()*6|0,c2=(c+2)%6,type=['peony','peony','willow','palm','crackle','double'][Math.random()*6|0],
+  base=Math.min(W,560)*R(.45,.75),n=type==="palm"?14:190,willow=type==='willow',palm=type==='palm',spin=R(0,6.3);
+  for(let i=0;i<n;i++){const z=palm?R(-.4,.4):R(-1,1),a=palm?spin+i/n*6.283:R(0,6.283),ring=Math.sqrt(1-z*z),inner=type==='double'&&i%3===0,
+    v=base*R(.93,1.05)*(inner?.5:1),pr=1+z*.28;
+    bits.push({x,y,u:Math.cos(a)*ring*v*pr,w:Math.sin(a)*ring*v*pr-(palm?90:0),t:0,life:willow?R(2.6,3.6):palm?R(1.8,2.4):R(1.2,2.2),h:willow||palm?38:HUES[inner?c2:c],p:[],type,z})}
+  for(let i=0;i<14;i++)puffAt(x+R(-55,55),y+R(-55,55),R(25,60),R(.13,.28),R(4,7),R(4,20),R(-8,4));
+  flashes.push({x,y,c,a:1});play(900,.6,1.6,.08);play(160,.5,1.8,.1);if(type==='crackle')for(let i=0;i<18;i++)play(6000,.08,.05,R(.6,1.7))}
+function glow(g,x,y,r,col){const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,col);q.addColorStop(1,'transparent');g.fillStyle=q;g.fillRect(x-r,y-r,r*2,r*2)}
+function loop(now){const dt=Math.min((now-last)/1000||.016,.04);last=now;
+  if(on2&&now>next){launch();if(Math.random()<.35)launch();next=now+R(550,1200)}
+  cx.globalCompositeOperation='source-over';cx.globalAlpha=1;
+  const q=cx.createLinearGradient(0,0,0,hz);q.addColorStop(0,'#01030a');q.addColorStop(.7,'#0b1230');q.addColorStop(1,'#3a2740');cx.fillStyle=q;cx.fillRect(0,0,W,H);
+  for(const[x,y,r,p]of stars){cx.fillStyle=`rgba(255,255,255,${.3+.25*Math.sin(now/700+p)})`;cx.fillRect(x,y,r,r)}
+  const dr=(now/250)%640;s2.globalCompositeOperation='source-over';s2.clearRect(0,0,320,200);for(let i=-2;i<2;i++){s2.save();s2.translate(dr+i*320+(i&1?320:0),0);s2.scale(i&1?-1:1,1);s2.drawImage(clouds,0,0);s2.restore()}
+  s2.globalCompositeOperation='source-atop';for(const m of flashes)glow(s2,m.x/W*320,m.y/hz*200,150,`hsla(${HUES[m.c]},90%,62%,${m.a*.45})`);
+  cx.drawImage(sky,0,0,W,hz);
+  smoke=smoke.filter(s=>{if((s.t+=dt)>s.life)return false;s.x+=s.u*dt;s.y+=s.w*dt;s.r+=13*dt;s.rot+=s.spin*dt;
+    const k=Math.min(1,s.t*3)*(1-s.t/s.life);cx.save();cx.translate(s.x,s.y);cx.rotate(s.rot);cx.globalAlpha=s.a*k;cx.drawImage(puff,-s.r,-s.r,s.r*2,s.r*2);
+    cx.globalCompositeOperation='lighter';for(const m of flashes){const l=.4*m.a*(1-Math.hypot(m.x-s.x,m.y-s.y)/320);if(l>0){cx.globalAlpha=Math.min(1,l*k);cx.drawImage(tints[m.c],-s.r,-s.r,s.r*2,s.r*2)}}cx.restore();return true});
+  f.clearRect(0,0,W,H);f.globalCompositeOperation='lighter';f.lineCap='round';
+  rockets=rockets.filter(r=>{const ox=r.x,oy=r.y;r.x+=r.u*dt;r.y+=r.w*dt;r.w+=r.g*dt;f.strokeStyle='#ffe2b0';f.lineWidth=2.2;f.beginPath();f.moveTo(ox,oy);f.lineTo(r.x,r.y);f.stroke();
+    if(++r.n%4===0)puffAt(r.x,r.y,6,.22,2.5,R(2,12),R(-6,6));
+    bits.push({x:r.x,y:r.y,u:R(-25,25),w:R(10,70),t:0,life:R(.2,.55),h:35,p:[],type:'s',z:0});if(r.w>-25){explode(r.x,r.y);return false}return true});
+  bits=bits.filter(b=>{if((b.t+=dt)>b.life)return false;b.p.push(b.x,b.y);if(b.p.length>(b.type==='willow'?26:b.type==='palm'?34:12))b.p.splice(0,2);
+    const drag=Math.exp(-(b.type==='willow'?1.4:2.1)*dt);b.u*=drag;b.w=b.w*drag+85*dt;b.x+=b.u*dt;b.y+=b.w*dt;
+    const k=1-b.t/b.life,al=Math.min(1,k*1.7)*(.75+.25*b.z);if(b.type==='crackle'&&k<.45&&Math.random()<.6)return true;
+    const hot=b.t<.18,ember=k<.28&&b.type!=='s';f.strokeStyle=`hsla(${ember?22:b.h},100%,${hot?88:ember?48:62}%,${al*.55})`;f.lineWidth=b.type==='s'?.8:b.type==='palm'?3.2*k+.6:1.1+b.z*.6;f.beginPath();f.moveTo(b.p[0],b.p[1]);for(let i=2;i<b.p.length;i+=2)f.lineTo(b.p[i],b.p[i+1]);f.lineTo(b.x,b.y);f.stroke();
+    f.fillStyle=`hsla(${b.h},100%,${70+28*k}%,${al})`;const d=1.8+b.z*.9;f.fillRect(b.x-d/2,b.y-d/2,d,d);if(b.type==='crackle'&&k<.4&&Math.random()<.04){f.fillStyle='#fff';f.fillRect(b.x-2,b.y-2,4,4)}return true});
+  cx.globalCompositeOperation='lighter';
+  for(const m of flashes){glow(cx,m.x,m.y,260,`hsla(${HUES[m.c]},100%,62%,${m.a*.14})`);if(m.a>.85)glow(cx,m.x,m.y,30,`rgba(255,255,240,${m.a})`)}
+  cx.drawImage(fx,0,0,W,H);b2.clearRect(0,0,bl.width,bl.height);b2.drawImage(fx,0,0,bl.width,bl.height);cx.globalAlpha=.6;cx.drawImage(bl,0,0,W,H);cx.globalAlpha=1;
+  cx.globalCompositeOperation='source-over';cx.drawImage(town,0,0,W,H);
+  cx.globalCompositeOperation='lighter';for(const m of flashes){cx.globalAlpha=m.a*.22;cx.drawImage(lit[m.c],0,0,W,H)}
+  cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
+  for(let y=hz;y<H;y+=2){const d=y-hz,sy=Math.max(0,hz-d*1.5-2),o=Math.sin(d*.38+now/320)*(1+d*.045)+Math.sin(d*.11-now/510)*2.5;cx.drawImage(cv,0,sy*D,cv.width,2*D,o,y,W,2.4)}
+  const wq=cx.createLinearGradient(0,hz,0,H);wq.addColorStop(0,'rgba(3,8,20,.35)');wq.addColorStop(1,'rgba(1,3,9,.85)');cx.fillStyle=wq;cx.fillRect(0,hz,W,H-hz);
+  const mist=cx.createLinearGradient(0,hz-35,0,hz+25);mist.addColorStop(0,'transparent');mist.addColorStop(.6,'rgba(150,140,180,.16)');mist.addColorStop(1,'transparent');cx.fillStyle=mist;cx.fillRect(0,hz-35,W,60);
+  const vg=cx.createRadialGradient(W/2,H*.4,Math.min(W,H)*.4,W/2,H*.5,Math.max(W,H)*.75);vg.addColorStop(0,'transparent');vg.addColorStop(1,'rgba(0,0,0,.6)');cx.fillStyle=vg;cx.fillRect(0,0,W,H);
+  flashes=flashes.filter(m=>(m.a-=dt*1.4)>0);raf=requestAnimationFrame(loop)}
+function stop(){cancelAnimationFrame(raf);waits.forEach(clearTimeout);waits=[];rockets=[];bits=[];flashes=[];smoke=[];on2=false;cd.className='';cd.textContent='';fire.classList.remove('go')}
+function begin(){stop();size();last=performance.now();raf=requestAnimationFrame(loop);
+  [3,2,1].forEach((n,i)=>waits.push(setTimeout(()=>{cd.className='';cd.textContent=n;void cd.offsetWidth;cd.className='tick';play(1800,.25,.18)},i*1000)));
+  waits.push(setTimeout(()=>{cd.textContent='';fire.classList.add('go');on2=true;next=performance.now()+600;[.15,.38,.62,.85].forEach(p=>launch(W*p))},3000))}
+document.querySelector('[data-go="fire"]').addEventListener('click',sound);
+document.getElementById('again').onclick=()=>{sound();begin()};
+addEventListener('resize',()=>{if(live)size()});
+new MutationObserver(()=>{const on=fire.classList.contains('on');if(on===live)return;live=on;cv.style.display=on?'block':'none';document.body.classList.toggle('night',on);
+  if(on)begin();else{stop();if(ac)ac.suspend()}}).observe(fire,{attributes:true,attributeFilter:['class']});
 </script>
 </body>
 </html>
